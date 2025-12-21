@@ -1,9 +1,8 @@
 /**
  * ==========================================
- * PART 0: 開場動畫 (新增)
+ * PART 0: 開場動畫
  * ==========================================
  */
-// 網頁載入 3 秒後，讓 UI 介面浮現
 setTimeout(() => {
   const mainContainer = document.querySelector(".main-container");
   if (mainContainer) {
@@ -13,7 +12,7 @@ setTimeout(() => {
 
 /**
  * ==========================================
- * PART 1: 背景動畫 (維持不變)
+ * PART 1: 背景動畫 (紅色版)
  * ==========================================
  */
 const canvas = document.getElementById("matrix-bg");
@@ -43,9 +42,13 @@ initDrops();
 window.addEventListener("resize", initDrops);
 
 function draw() {
-  ctx.fillStyle = "rgba(0, 0, 0, 0.03)";
+  // [修改] 拖尾效果：用極淡的紅色或純黑
+  // 這裡建議用純黑帶一點點紅，或者維持黑色讓拖尾乾淨
+  ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = "#0F0";
+
+  // [修改] 主字體顏色：紅色
+  ctx.fillStyle = "#F00";
   ctx.font = fontSize + "px monospace";
 
   for (let i = 0; i < columns; i++) {
@@ -60,9 +63,10 @@ function draw() {
     ctx.rotate(Math.PI / 2);
 
     if (Math.random() > 0.98) {
-      ctx.fillStyle = "#fff";
+      ctx.fillStyle = "#fff"; // 白色閃爍保持不變
     } else {
-      ctx.fillStyle = "#0F0";
+      // [修改] 一般文字顏色：紅色
+      ctx.fillStyle = "#F00";
     }
     ctx.fillText(text, 0, 0);
     ctx.restore();
@@ -77,7 +81,7 @@ setInterval(draw, 33);
 
 /**
  * ==========================================
- * PART 2: 互動與標題邏輯
+ * PART 2: 互動與標題邏輯 (無須變動，僅複製即可)
  * ==========================================
  */
 const contentAreaWrapper = document.getElementById("content-area-wrapper");
@@ -85,19 +89,14 @@ const contentArea = document.getElementById("content-area");
 const btnATriggers = document.querySelectorAll(".btn-trigger-a");
 const btnBTriggers = document.querySelectorAll(".btn-trigger-b");
 const closeBtn = document.getElementById("close-btn");
-const magicSpan = document.getElementById("magic-word"); // [修改] 只選取那個要變的 Span
+const magicSpan = document.getElementById("magic-word");
 
-// 用於記錄當前載入的模板 ('A' 或 'B')
 let currentTemplate = null;
-// 記錄標題是否已經揭示過
 let isTitleRevealed = false;
-
-// 定義變數文字
 const WORD_REVEALED = "天道";
 
 function loadContent(contentHtml, type) {
   const isExpanded = contentAreaWrapper.style.display === "block";
-
   currentTemplate = type;
   closeBtn.classList.add("visible");
 
@@ -117,9 +116,7 @@ function loadContent(contentHtml, type) {
   }
 }
 
-// 監聽滾動事件
 contentAreaWrapper.addEventListener("scroll", () => {
-  // 只有在模板 B 且標題尚未揭示時才檢查
   if (currentTemplate === "B" && !isTitleRevealed) {
     const scrollPosition =
       contentAreaWrapper.scrollTop + contentAreaWrapper.clientHeight;
@@ -131,28 +128,18 @@ contentAreaWrapper.addEventListener("scroll", () => {
   }
 });
 
-// [修改] 只改變 Span 的文字
 function revealTitle() {
   isTitleRevealed = true;
-
-  // 1. Span 淡出
   magicSpan.classList.add("changing");
-
-  // 2. 等待淡出動畫 (0.5s) 後更換文字，再淡入
   setTimeout(() => {
     magicSpan.innerText = WORD_REVEALED;
     magicSpan.classList.remove("changing");
   }, 500);
 }
 
-// 關閉功能
 closeBtn.addEventListener("click", () => {
   closeBtn.classList.remove("visible");
   contentAreaWrapper.classList.add("closing");
-
-  // [修改] 這裡移除了 resetTitle() 的呼叫
-  // 讓標題維持在當前的狀態 (不論是 □□ 還是 天道)
-
   setTimeout(() => {
     contentAreaWrapper.style.display = "none";
     contentAreaWrapper.classList.remove("closing");

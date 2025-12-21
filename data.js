@@ -1,10 +1,9 @@
 /**
  * ==========================================
- * 資料儲存區 (獨立檔案)
+ * 資料儲存區 (紅色版 - 顏色適配)
  * ==========================================
  */
 
-// 模板 A: 長篇系統文件
 const contentA = `
     <div class="template-a">
         <h3>[加密文件]: 模擬理論基礎</h3>
@@ -24,14 +23,13 @@ const contentA = `
     </div>
 `;
 
-// 模板 B: 多張任務日誌卡片
 const contentB = `
     <div class="card-container">
         <div class="template-b-card">
             <div class="date-badge">2199.10.27 03:45</div>
             <h3>日誌 #405: 異常波動</h3>
             <p>我們在代碼流中偵測到不尋常的干擾。看起來像是舊版本的殘留數據，但也可能是母體正在進行更新。</p>
-            <p>狀態：<span style="color: yellow;">分析中</span></p>
+            <p>狀態：<span style="color: #ffff00;">分析中</span></p>
             <small>紀錄者: Operator</small>
         </div>
 
@@ -39,7 +37,7 @@ const contentB = `
             <div class="date-badge">2199.11.02 14:22</div>
             <h3>日誌 #406: 哨兵警報</h3>
             <p>警告。外部感測器偵測到機器哨兵（Squiddies）正在接近下水道入口。必須立即切斷所有硬線連接並進行電磁脈衝準備。</p>
-            <p>狀態：<span style="color: #ff3333; font-weight:bold;">危險</span></p>
+            <p>狀態：<span style="color: #ffffff; font-weight:bold; text-shadow: 0 0 5px #fff;">危險</span></p>
             <small>來源: 防禦系統</small>
         </div>
 
@@ -47,7 +45,7 @@ const contentB = `
             <div class="date-badge">2199.11.05 22:10</div>
             <h3>日誌 #407: 救世主計畫</h3>
             <p>預言可能是真的。那個人的各項數據反應速度都超越了過往的紀錄。Morpheus 堅信他就是那個人。</p>
-            <p>狀態：<span style="color: #5fff5f;">希望</span></p>
+            <p>狀態：<span style="color: #ff9999;">希望</span></p>
             <small>紀錄者: Trinity</small>
         </div>
     </div>

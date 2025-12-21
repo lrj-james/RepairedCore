@@ -5,7 +5,8 @@ body {
   background-color: #000;
   font-family: "Courier New", Courier, monospace;
   overflow: hidden;
-  color: #0f0;
+  /* [修改] 內文改為淡紅/粉白色，大幅降低眼睛刺痛感 */
+  color: #ffc0c0;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -26,9 +27,10 @@ body {
   z-index: 10;
   width: 90%;
   max-width: 700px;
-  background: rgba(0, 15, 0, 0.65);
-  border: 1px solid #0f0;
-  box-shadow: 0 0 25px rgba(0, 255, 0, 0.15);
+  background: rgba(20, 0, 0, 0.65);
+  /* 邊框維持高亮紅，保留警示感 */
+  border: 1px solid #f00;
+  box-shadow: 0 0 25px rgba(255, 0, 0, 0.15);
   padding: 30px;
   border-radius: 8px;
   backdrop-filter: blur(3px);
@@ -36,7 +38,6 @@ body {
   flex-direction: column;
   max-height: 85vh;
 
-  /* [修改] 這裡設定 transition，讓 JS 改變 opacity 時有漸變效果 */
   transition:
     all 0.3s ease,
     opacity 1.5s ease;
@@ -53,36 +54,33 @@ body {
 }
 
 /* --- 主標題樣式 --- */
+/* 標題維持高飽和度，因為字大且是用來裝飾 */
 .main-title {
   margin: 0 0 20px 0;
   text-align: center;
   font-size: 2rem;
   color: #fff;
   text-shadow:
-    0 0 10px #0f0,
-    0 0 20px #0f0;
+    0 0 10px #f00,
+    0 0 20px #f00;
   letter-spacing: 3px;
   text-transform: uppercase;
-  border-bottom: 2px solid #0f0;
+  border-bottom: 2px solid #f00;
   padding-bottom: 10px;
-
-  /* 移除了原本整體的 transition，因為現在只變局部 */
 }
 
-/* [新增] 局部變數文字的樣式 */
 #magic-word {
-  display: inline-block; /* 讓 transform 生效 */
+  display: inline-block;
   transition:
     opacity 0.5s ease,
     text-shadow 0.5s ease;
-  min-width: 2em; /* 預留寬度，避免文字切換時寬度微調造成跳動 */
+  min-width: 2em;
   text-align: center;
 }
 
-/* 當文字正在改變時的狀態 */
 #magic-word.changing {
   opacity: 0;
-  text-shadow: 0 0 30px #fff; /* 切換瞬間發光增強 */
+  text-shadow: 0 0 30px #fff;
 }
 
 /* --- 導航按鈕組 --- */
@@ -97,8 +95,9 @@ body {
 /* --- 按鈕樣式 --- */
 .cyber-btn {
   background: rgba(0, 0, 0, 0.7);
-  color: #0f0;
-  border: 1px solid #0f0;
+  /* 按鈕維持紅色，作為互動熱點 */
+  color: #f00;
+  border: 1px solid #f00;
   padding: 10px 20px;
   font-size: 1rem;
   cursor: pointer;
@@ -111,9 +110,9 @@ body {
 }
 
 .cyber-btn:hover {
-  background: #0f0;
+  background: #f00;
   color: #000;
-  box-shadow: 0 0 15px #0f0;
+  box-shadow: 0 0 15px #f00;
 }
 
 /* --- 關閉按鈕樣式 --- */
@@ -123,7 +122,7 @@ body {
   right: 15px;
   background: transparent;
   border: 1px solid transparent;
-  color: #0f0;
+  color: #f00;
   font-size: 1.8rem;
   line-height: 0.8;
   cursor: pointer;
@@ -139,8 +138,8 @@ body {
 }
 
 #close-btn:hover {
-  color: #ff3333;
-  text-shadow: 0 0 8px #ff3333;
+  color: #fff;
+  text-shadow: 0 0 8px #fff;
   transform: scale(1.1) rotate(90deg);
 }
 
@@ -153,14 +152,15 @@ body {
   flex-grow: 1;
 }
 
+/* 滾動條樣式 */
 #content-area-wrapper::-webkit-scrollbar {
   width: 6px;
 }
 #content-area-wrapper::-webkit-scrollbar-track {
-  background: rgba(0, 50, 0, 0.3);
+  background: rgba(50, 0, 0, 0.3);
 }
 #content-area-wrapper::-webkit-scrollbar-thumb {
-  background: #0f0;
+  background: #f00;
   border-radius: 4px;
 }
 
@@ -173,32 +173,38 @@ body {
   opacity: 0;
 }
 
-/* --- 模板樣式 --- */
+/* --- 模板 A 樣式 --- */
 .template-a p {
   font-size: 1.05rem;
   line-height: 1.6;
   text-align: justify;
   margin-bottom: 1.2em;
-  text-shadow: 0 0 2px rgba(0, 255, 0, 0.4);
+  /* [修改] 移除強烈的文字發光，讓閱讀更舒適 */
+  text-shadow: none;
 }
 
+/* --- 模板 B 卡片容器 --- */
 .card-container {
   display: flex;
   flex-direction: column;
   gap: 15px;
+  /* [修改] 增加頂部內距，解決第一個卡片日期標籤被切掉的問題 */
+  padding-top: 15px;
 }
+
+/* --- 模板 B 卡片樣式 --- */
 .template-b-card {
-  border: 1px dashed rgba(0, 255, 0, 0.6);
+  border: 1px dashed rgba(255, 0, 0, 0.6);
   padding: 20px;
   position: relative;
-  background: rgba(0, 40, 0, 0.4);
+  background: rgba(40, 0, 0, 0.4);
   transition: transform 0.2s ease;
 }
 .template-b-card .date-badge {
   position: absolute;
   top: -10px;
   left: 10px;
-  background: #0f0;
+  background: #f00;
   color: #000;
   padding: 2px 8px;
   font-weight: bold;
@@ -206,9 +212,10 @@ body {
 }
 .template-b-card h3 {
   margin: 5px 0 10px 0;
-  border-bottom: 1px solid rgba(0, 255, 0, 0.3);
+  border-bottom: 1px solid rgba(255, 0, 0, 0.3);
   padding-bottom: 5px;
-  color: #5fff5f;
+  /* 標題保留稍亮的紅色，區分層次 */
+  color: #ff5f5f;
 }
 
 /* --- 動畫設定 --- */
