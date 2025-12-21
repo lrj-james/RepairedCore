@@ -1,100 +1,30 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-TW">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="description" content="修復的記憶核心" />
-    <title>修復的記憶核心</title>
-    <style>
-      /* 簡單的重置與版面 */
-      :root {
-        --bg: #0f1724;
-        --fg: #e6eef8;
-        --accent: #7dd3fc;
-      }
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-      html,
-      body {
-        height: 100%;
-      }
-      body {
-        font-family:
-          system-ui,
-          -apple-system,
-          "Segoe UI",
-          "Noto Sans TC",
-          Roboto,
-          "Helvetica Neue",
-          Arial;
-        background: linear-gradient(180deg, var(--bg), #071029);
-        color: var(--fg);
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-        padding: 2rem;
-        line-height: 1.4;
-      }
-      header {
-        margin-bottom: 1.5rem;
-      }
-      h1 {
-        font-size: clamp(1.25rem, 2.5vw, 2rem);
-        color: var(--accent);
-      }
-      main {
-        max-width: 900px;
-      }
-      .card {
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid rgba(255, 255, 255, 0.04);
-        padding: 1rem;
-        border-radius: 8px;
-        box-shadow: 0 6px 18px rgba(2, 6, 23, 0.6);
-      }
-      footer {
-        margin-top: 1.5rem;
-        font-size: 0.85rem;
-        color: rgba(230, 238, 248, 0.7);
-      }
-      code {
-        background: rgba(255, 255, 255, 0.03);
-        padding: 0.15rem 0.4rem;
-        border-radius: 4px;
-      }
-    </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>記憶核心</title>
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header>
-      <h1>Eureka RPG — RepairedCore</h1>
-      <p>初始化頁面（語言：繁體中文）</p>
-    </header>
+    <canvas id="matrix-bg"></canvas>
 
-    <main>
-      <section class="card" aria-labelledby="welcome">
-        <h2 id="welcome">歡迎</h2>
-        <p>
-          此 HTML 檔案為專案的起始檔。請於此處加入你的應用程式入口點與資源連結。
-        </p>
-        <ul>
-          <li>語言設定：繁體中文（zh-Hant）</li>
-          <li>檔案：/RepairedCore/index.html</li>
-        </ul>
-        <p>快速開始示例：</p>
-        <pre><code>&lt;script src="app.js"&gt;&lt;/script&gt;</code></pre>
-      </section>
+    <div class="main-container" style="opacity: 0">
+      <button id="close-btn" title="關閉介面">×</button>
 
-      <footer>
-        <p>初始化完成。開發時請替換內容與加入必要資源。</p>
-      </footer>
-    </main>
+      <h1 class="main-title"><span id="magic-word">□□</span>的記憶核心</h1>
 
-    <script>
-      // 初始化腳本（範例）
-      console.log("初始化完成 — Eureka RPG (繁體中文)");
-      // 若需要，可在此載入模組或設定環境變數
-    </script>
+      <div class="nav-buttons-group">
+        <button class="cyber-btn btn-trigger-a">計畫摘要</button>
+        <button class="cyber-btn btn-trigger-b">開發日誌</button>
+      </div>
+
+      <div id="content-area-wrapper">
+        <div id="content-area"></div>
+      </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
   </body>
 </html>

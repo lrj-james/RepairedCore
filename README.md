@@ -1,2 +1,3 @@
-# eureka-rpg-InTheBeginningWasLogos
+# RepairedCore
+
 哲學營 RPG 遊戲劇情用
