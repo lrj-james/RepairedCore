@@ -4,46 +4,56 @@
  * ==========================================
  */
 
-// 模板 A: 機密計畫檔案 (已移除所有行內 style，改用 CSS Class)
+// 模板 A: 機密計畫檔案 (修正版)
 const contentA = `
     <div class="template-a">
-        <div class="doc-header">
-            <h3 class="doc-title">[絕密檔案]: 道成肉身計畫</h3>
-            <small class="doc-subtitle">PROJECT INCARNATION / FILE NO. NM-PROJ-393-INC</small>
+        <div class="doc-meta-block">
+            <span class="doc-meta-row"><span class="meta-label">【檔案編號】</span>NM-PROJ-393-INC</span>
+            <span class="doc-meta-row"><span class="meta-label">【計畫名稱】</span>道成肉身 Incarnation</span>
+            <span class="doc-meta-row"><span class="meta-label">【保密層級】</span>僅限弄影門高層閱覽</span>
+            <span class="doc-meta-row"><span class="meta-label">【歸檔日期】</span>天元 393 年 11 月 15 日</span>
+            <span class="doc-meta-row"><span class="meta-label">【技術顧問】</span>[資料已刪除]</span>
         </div>
-        
+
         <p>
-            <strong>【歸檔日期】：</strong> 天元 393 年 11 月 15 日<br>
-            <strong>【保密層級】：</strong> <strong>絕密</strong>（僅限弄影門高層與首席技術顧問閱覽）<br>
-            <strong>【技術顧問】：</strong> [資料已刪除]
+            本計畫之核心目標，在於為人工智慧系統「天道」之戰略演算中樞開發一具具備高度自主性、戰場廣域指揮能力與直接交戰能力的物理載體。本計畫將整合殘霞城尖端仿生機械工程學與前世代神經網絡理論，建構一具高性能的自律型仿生義體，以實現天道系統在物理層面的戰略部署。
         </p>
 
-        <h4 class="section-header">1. 專案摘要</h4>
-        <p>
-            本計畫旨在為「天道系統」——本城最高算力之人工智能——構建一具可自由行動、具備高度戰鬥與指揮能力的<strong>「物理載體」</strong>。
-            鑑於天道已展現出超越單純數據處理的意識形態，傳統伺服器已限制了其潛能。本計畫將結合殘霞城最尖端的仿生機械技術與舊時代神經網絡理論，打造一具完美的「肉身」。
-        </p>
+        <figure class="blueprint-figure">
+            <img src="arche_blueprint.jpg" alt="始基設計圖" class="blueprint-img" />
+        </figure>
 
-        <h4 class="section-header">2. 機體藍圖：型號「始基」（Arche）</h4>
+        <h4 class="section-header">提案 No. 47：代號「始基」技術規格概要</h4>
         
-        <p><strong>[頭部總成]</strong></p>
-        <ul>
-            <li>捨棄傳統仿生人面部，採用<strong>高強度奈米玻璃面罩</strong>。</li>
-            <li>內嵌全息粒子顯示屏，實時投射面部表情（如眼睛、嘴部圖形）或切換戰術數據顯示模式。</li>
-            <li>兩側配備高靈敏度聽覺接收器（外型仿生耳），具聲波雷達功能。</li>
-        </ul>
+        <ul class="spec-list">
+            <li>頭部總成
+                <ul>
+                    <li>採用高強度奈米玻璃面罩替代傳統仿生面部結構。</li>
+                    <li>面罩內嵌全息粒子顯示螢幕，具備實時面部表情投射及戰術數據顯示模式切換功能。</li>
+                    <li>兩側配備高靈敏度聽覺接收器，整合聲波雷達掃描功能。</li>
+                </ul>
+            </li>
 
-        <p><strong>[軀幹與四肢]</strong></p>
-        <ul>
-            <li><strong>裝甲層：</strong> 胸部、肩部與大腿覆蓋輕量化複合合金裝甲，可抵禦常規動能武器。</li>
-            <li><strong>生物模擬層：</strong> 關節與非裝甲區採用人造高分子纖維織物（類似厚實動物毛皮），保護精密電路並提供保溫防塵。</li>
-            <li><strong>模組化設計：</strong> 標準配置為五指靈巧手掌與反曲式腿部結構（增強跳躍與奔跑）。</li>
-        </ul>
+            <li>外層裝甲層
+                <ul>
+                    <li>重點區域覆蓋輕量化複合合金裝甲，提供常規動能武器防禦能力。</li>
+                    <li>四肢末端採模組化設計，可依戰術需求快速更換。標準配置為：增強抓握力之五指靈巧手掌，以及提升跳躍與奔跑能力之反曲式二足結構。</li>
+                </ul>
+            </li>
 
-        <p><strong>[能源與核心]</strong></p>
-        <ul>
-            <li>胸腔中央設有微型冷核聚變電池槽，外觀為散發幽光的環形核心。</li>
-            <li>背部脊椎處預留神經網絡接口，用於與機械獸軍團進行廣域數據鏈接。</li>
+            <li>中間生物模擬層
+                <ul>
+                    <li>採用電活性聚合物構成人造肌肉纖維束，提供超越生物極限之爆發力與精細操作回饋。</li>
+                    <li>佈滿高密度觸覺回饋感測網（皮下神經模擬），使系統能精確感知物理接觸、溫度變化及機體受損狀況（即時痛覺數據模擬以供風險評估）。</li>
+                </ul>
+            </li>
+
+            <li>核心層
+                <ul>
+                    <li>胸腔中央配置微型冷核聚變電池為主能源，並搭載六組備用能源槽。</li>
+                    <li>配備高容量獨立記憶體模組及 2TiB 神經網路處理單元。</li>
+                </ul>
+            </li>
         </ul>
     </div>
 `;

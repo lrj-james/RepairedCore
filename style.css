@@ -1,6 +1,6 @@
 /* --- 基礎設定 (引入 CSS 變數) --- */
 :root {
-  /* 預設狀態：冷靜的青色 (Cyan) */
+  /* 預設狀態：青色 */
   --main-color: #0ff; /* 主要霓虹色 */
   --text-color: #c0ffff; /* 閱讀文字色 */
   --bg-panel: rgba(0, 20, 20, 0.65); /* 面板背景 */
@@ -10,7 +10,7 @@
   --theme-transition: 2s ease;
 }
 
-/* 覺醒狀態：殘酷的紅色 (Red) - 透過 JS 加入此 class */
+/* 覺醒狀態：紅色 */
 body.awakened {
   --main-color: #f00;
   --text-color: #ffc0c0;
@@ -270,6 +270,134 @@ body {
 /* 讓列表的方塊符號 (marker) 稍微亮一點或跟隨主色 (選用) */
 .template-a ul li::marker {
   color: var(--main-color);
+  transition: color var(--theme-transition);
+}
+
+/* --- 模板 A 新增樣式 (優化版) --- */
+
+/* 檔案元數據區塊 */
+.doc-meta-block {
+  font-family: "Courier New", monospace;
+  font-size: 0.85rem; /* [修改] 縮小字級，適合手機閱讀 */
+  background: rgba(0, 0, 0, 0.3);
+  padding: 15px;
+  border-left: 2px solid var(--main-color); /* 變細邊框 */
+  margin-bottom: 25px;
+  line-height: 1.5;
+  transition: border-color var(--theme-transition);
+}
+
+.doc-meta-row {
+  display: block;
+  margin-bottom: 4px;
+  /* [新增] 防止長字串在手機上破版 */
+  word-wrap: break-word;
+  word-break: break-all;
+}
+
+.meta-label {
+  color: var(--main-color);
+  font-weight: normal; /* [修改] 取消粗體 */
+  margin-right: 5px;
+  opacity: 0.8; /* [新增] 降低對比，減輕視覺重量 */
+  transition: color var(--theme-transition);
+}
+
+/* 藍圖圖片容器 */
+.blueprint-figure {
+  margin: 25px 0;
+  padding: 10px;
+  border: 1px dashed rgba(255, 255, 255, 0.2); /* [修改] 邊框改淡 */
+  background: rgba(0, 0, 0, 0.3);
+  text-align: center; /* 讓圖片容器內容置中 */
+  transition: border-color var(--theme-transition);
+}
+
+body.awakened .blueprint-figure {
+  border-color: rgba(255, 0, 0, 0.3);
+}
+
+/* 圖片本體 */
+.blueprint-img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto; /* [關鍵修正] 確保圖片區塊置中 */
+  mix-blend-mode: screen;
+  opacity: 0.9;
+  filter: contrast(1.2) brightness(1.1);
+}
+
+/* --- 技術規格列表 (極簡版：僅保留文字樣式) --- */
+
+.spec-list {
+  padding-left: 0;
+  list-style: none;
+  margin-top: 20px;
+}
+
+/* 第一層：純文字小標 (移除所有邊框裝飾) */
+.spec-list > li {
+  /* 確保沒有原生符號 */
+  list-style: none;
+
+  /* 移除原本的邊框設定 */
+  border: none;
+
+  /* 調整間距：左側不留白，與內文齊頭 */
+  padding-left: 0;
+  padding-bottom: 0;
+
+  /* 上下間距 */
+  margin-top: 25px;
+  margin-bottom: 10px;
+
+  /* 字體樣式 (保留醒目特徵) */
+  color: var(--main-color);
+  font-weight: bold;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+
+  transition: color var(--theme-transition);
+}
+
+/* 再次確保第一層前方沒有任何符號 */
+.spec-list > li::before {
+  content: none !important;
+  display: none;
+}
+
+/* --- 第二層：列表容器 --- */
+.spec-list ul {
+  list-style: none;
+  padding-left: 5px;
+  margin: 0;
+}
+
+/* --- 第二層：作為「Bullet 項目」顯示 --- */
+.spec-list ul li {
+  list-style: none;
+
+  color: var(--text-color);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 6px;
+
+  /* 預留空間給方塊符號 */
+  padding-left: 20px;
+  position: relative;
+
+  transition: color var(--theme-transition);
+}
+
+/* 自定義 Bullet 符號 (實心方塊) */
+.spec-list ul li::before {
+  content: "▪";
+  position: absolute;
+  left: 0; /* 貼齊邊緣 */
+  top: -1px;
+  color: var(--main-color);
+  font-size: 1.2em;
   transition: color var(--theme-transition);
 }
 
