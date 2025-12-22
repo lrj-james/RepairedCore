@@ -208,28 +208,6 @@ body {
   color: var(--text-color); /* 讓內文顏色跟隨主題變數 */
 }
 
-/* 文件頭部區塊 */
-.template-a .doc-header {
-  border-bottom: 2px solid var(--main-color);
-  padding-bottom: 10px;
-  margin-bottom: 20px;
-  transition: border-color var(--theme-transition);
-}
-
-.template-a .doc-title {
-  margin: 0;
-  color: #fff; /* 標題維持白色 */
-  text-shadow: 0 0 5px var(--shadow-color);
-}
-
-.template-a .doc-subtitle {
-  color: var(--main-color); /* 副標題跟隨主色 (青->紅) */
-  letter-spacing: 1px;
-  display: block;
-  margin-top: 5px;
-  transition: color var(--theme-transition);
-}
-
 /* 章節標題 */
 .template-a .section-header {
   color: var(--main-color); /* 跟隨主色 */
@@ -329,12 +307,6 @@ body.awakened .blueprint-figure {
 }
 
 /* --- 技術規格列表 (極簡版：僅保留文字樣式) --- */
-
-.spec-list {
-  padding-left: 0;
-  list-style: none;
-  margin-top: 20px;
-}
 
 /* 第一層：純文字小標 (移除所有邊框裝飾) */
 .spec-list > li {
