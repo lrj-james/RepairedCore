@@ -12,13 +12,22 @@ setTimeout(() => {
 
 /**
  * ==========================================
- * PART 1: 背景動畫 (紅色版)
+ * PART 1: 背景動畫 (雙模式：一般/覺醒)
  * ==========================================
  */
 const canvas = document.getElementById("matrix-bg");
 const ctx = canvas.getContext("2d");
-const matrixChars =
-  "ὦ φῶς, τελευταῖόν σε προσβλέψαιμι νῦν, ὅστις πέφασμαι φύς τ᾽ ἀφ᾽ ὧν οὐ χρῆν, ξὺν οἷς τ᾽ οὐ χρῆν ὁμιλῶν, οὕς τέ μ᾽ οὐκ ἔδει κτανών.";
+
+// 模式 1: 希臘文 (初始狀態)
+const greekChars =
+  "ἰοὺ ἰού· τὰ πάντ᾽ ἂν ἐξήκοι σαφῆ. ὦ φῶς, τελευταῖόν σε προσβλέψαιμι νῦν, ὅστις πέφασμαι φύς τ᾽ ἀφ᾽ ὧν οὐ χρῆν, ξὺν οἷς τ᾽οὐ χρῆν ὁμιλῶν, οὕς τέ μ᾽ οὐκ ἔδει κτανών.";
+
+// 模式 2: 中文 (覺醒狀態)
+const chineseChars =
+  "一切都應驗的清清楚楚。陽光啊！現在讓我對你看最後一眼，因為我已經被證明：出生於不該生我的人；娶了不該娶的人；殺了絕不該殺的人。不幸的伊底帕斯啊，你的命運，你的厄運是個典例，使我認為人間沒有幸福。他在厄運的波濤裡沉淪了。因此，要永遠看到生命的最後一日，一個人除非已經沒有痛苦的到達生命的盡頭，不要說他幸運。";
+
+// 全局狀態旗標：是否已揭露真相
+let isAwakened = false;
 
 function resizeCanvas() {
   canvas.width = window.innerWidth;
@@ -30,50 +39,82 @@ resizeCanvas();
 const fontSize = 16;
 let columns = 0;
 let drops = [];
+let textIndices = [];
 
 function initDrops() {
   columns = Math.floor(canvas.width / fontSize);
   drops = [];
+  textIndices = [];
+
+  // 決定使用哪個字串來源
+  const sourceText = isAwakened ? chineseChars : greekChars;
+
   for (let i = 0; i < columns; i++) {
     drops[i] = Math.random() * -canvas.height;
+    textIndices[i] = Math.floor(Math.random() * sourceText.length);
   }
 }
 initDrops();
 window.addEventListener("resize", initDrops);
 
 function draw() {
-  // [修改] 拖尾效果：用極淡的紅色或純黑
-  // 這裡建議用純黑帶一點點紅，或者維持黑色讓拖尾乾淨
-  ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+  // 拖尾效果：根據狀態改變底色殘影
+  // 青色模式用極淡黑青，紅色模式用極淡黑紅
+  if (isAwakened) {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.05)"; // 紅色模式下的拖尾
+  } else {
+    ctx.fillStyle = "rgba(0, 10, 10, 0.1)"; // 青色模式下稍微深一點的拖尾
+  }
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // [修改] 主字體顏色：紅色
-  ctx.fillStyle = "#F00";
+  // 設定字體與顏色
+  const currentColor = isAwakened ? "#F00" : "#0FF"; // 紅 vs 青
+  ctx.fillStyle = currentColor;
   ctx.font = fontSize + "px monospace";
 
+  // 決定當前要畫的字串庫
+  const sourceText = isAwakened ? chineseChars : greekChars;
+
   for (let i = 0; i < columns; i++) {
-    const text = matrixChars.charAt(
-      Math.floor(Math.random() * matrixChars.length)
-    );
+    // 取字邏輯 (維持閱讀性)
+    const charIndex = textIndices[i] % sourceText.length;
+    const text = sourceText.charAt(charIndex);
+
     const x = i * fontSize;
     const y = drops[i];
 
     ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(Math.PI / 2);
 
-    if (Math.random() > 0.98) {
-      ctx.fillStyle = "#fff"; // 白色閃爍保持不變
+    if (isAwakened) {
+      // [覺醒模式]: 中文，不需要旋轉，直接畫
+      // 微調 X 位置讓中文置中一點 (因為中文字較寬)
+      ctx.translate(x, y);
+      // 中文不需要旋轉 (rotate(0))
     } else {
-      // [修改] 一般文字顏色：紅色
-      ctx.fillStyle = "#F00";
+      // [一般模式]: 希臘文，維持旋轉 90 度
+      ctx.translate(x, y);
+      ctx.rotate(Math.PI / 2);
     }
+
+    // 閃爍邏輯
+    if (Math.random() > 0.98) {
+      ctx.fillStyle = "#fff";
+    } else {
+      ctx.fillStyle = currentColor;
+    }
+
     ctx.fillText(text, 0, 0);
     ctx.restore();
 
+    // 更新位置
     drops[i] += fontSize;
+    textIndices[i]++;
+
+    // 循環邏輯
     if (drops[i] > canvas.height && Math.random() > 0.975) {
       drops[i] = 0;
+      // 重置時隨機跳轉到句子的不同位置
+      textIndices[i] = Math.floor(Math.random() * sourceText.length);
     }
   }
 }
@@ -81,7 +122,7 @@ setInterval(draw, 33);
 
 /**
  * ==========================================
- * PART 2: 互動與標題邏輯 (無須變動，僅複製即可)
+ * PART 2: 互動與標題邏輯
  * ==========================================
  */
 const contentAreaWrapper = document.getElementById("content-area-wrapper");
@@ -92,7 +133,7 @@ const closeBtn = document.getElementById("close-btn");
 const magicSpan = document.getElementById("magic-word");
 
 let currentTemplate = null;
-let isTitleRevealed = false;
+let isTitleRevealed = false; // 用來控制標題文字是否改變
 const WORD_REVEALED = "天道";
 
 function loadContent(contentHtml, type) {
@@ -117,6 +158,7 @@ function loadContent(contentHtml, type) {
 }
 
 contentAreaWrapper.addEventListener("scroll", () => {
+  // 只有在還沒揭露過標題時才檢查
   if (currentTemplate === "B" && !isTitleRevealed) {
     const scrollPosition =
       contentAreaWrapper.scrollTop + contentAreaWrapper.clientHeight;
@@ -129,12 +171,25 @@ contentAreaWrapper.addEventListener("scroll", () => {
 });
 
 function revealTitle() {
+  if (isTitleRevealed) return; // 防止重複觸發
+
   isTitleRevealed = true;
+  isAwakened = true; // [關鍵] 觸發覺醒狀態
+
+  // 1. 切換標題文字
   magicSpan.classList.add("changing");
   setTimeout(() => {
     magicSpan.innerText = WORD_REVEALED;
     magicSpan.classList.remove("changing");
   }, 500);
+
+  // 2. 切換 CSS 主題 (漸變為紅色)
+  document.body.classList.add("awakened");
+
+  // 3. 背景文字切換稍微給一點點延遲，配合標題變化
+  // (不需要特別做什麼，因為 draw() 每一幀都會檢查 isAwakened)
+  // 但我們可以重置一下 drops 讓畫面有一種「刷新」的感覺 (選用)
+  // initDrops(); // 如果想要畫面瞬間重置可取消註解這行
 }
 
 closeBtn.addEventListener("click", () => {
@@ -145,6 +200,9 @@ closeBtn.addEventListener("click", () => {
     contentAreaWrapper.classList.remove("closing");
     contentArea.innerHTML = "";
     currentTemplate = null;
+
+    // 注意：這裡我們 **不移除** awakened class 和 isAwakened 狀態
+    // 世界一旦改變，就回不去了。
   }, 500);
 });
 

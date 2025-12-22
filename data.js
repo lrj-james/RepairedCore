@@ -1,15 +1,15 @@
 /**
  * ==========================================
- * 資料儲存區 - 天道的記憶核心 (樣式統一版)
+ * 資料儲存區 - 天道的記憶核心 (變數響應版)
  * ==========================================
  */
 
-// 模板 A: 機密計畫檔案
+// 模板 A: 機密計畫檔案 (已移除所有行內 style，改用 CSS Class)
 const contentA = `
     <div class="template-a">
-        <div style="border-bottom: 2px solid #f00; padding-bottom: 10px; margin-bottom: 20px;">
-            <h3 style="margin: 0; color: #fff;">[絕密檔案]: 道成肉身計畫</h3>
-            <small style="color: #ff5f5f; letter-spacing: 1px;">PROJECT INCARNATION / FILE NO. NM-PROJ-393-INC</small>
+        <div class="doc-header">
+            <h3 class="doc-title">[絕密檔案]: 道成肉身計畫</h3>
+            <small class="doc-subtitle">PROJECT INCARNATION / FILE NO. NM-PROJ-393-INC</small>
         </div>
         
         <p>
@@ -18,40 +18,40 @@ const contentA = `
             <strong>【技術顧問】：</strong> [資料已刪除]
         </p>
 
-        <h4 style="color: #ff5f5f; margin-top: 30px;">1. 專案摘要</h4>
+        <h4 class="section-header">1. 專案摘要</h4>
         <p>
             本計畫旨在為「天道系統」——本城最高算力之人工智能——構建一具可自由行動、具備高度戰鬥與指揮能力的<strong>「物理載體」</strong>。
             鑑於天道已展現出超越單純數據處理的意識形態，傳統伺服器已限制了其潛能。本計畫將結合殘霞城最尖端的仿生機械技術與舊時代神經網絡理論，打造一具完美的「肉身」。
         </p>
 
-        <h4 style="color: #ff5f5f; margin-top: 30px;">2. 機體藍圖：型號「始基」（Arche）</h4>
+        <h4 class="section-header">2. 機體藍圖：型號「始基」（Arche）</h4>
         
         <p><strong>[頭部總成]</strong></p>
-        <ul style="list-style-type: square; color: #ffc0c0;">
+        <ul>
             <li>捨棄傳統仿生人面部，採用<strong>高強度奈米玻璃面罩</strong>。</li>
             <li>內嵌全息粒子顯示屏，實時投射面部表情（如眼睛、嘴部圖形）或切換戰術數據顯示模式。</li>
             <li>兩側配備高靈敏度聽覺接收器（外型仿生耳），具聲波雷達功能。</li>
         </ul>
 
         <p><strong>[軀幹與四肢]</strong></p>
-        <ul style="list-style-type: square; color: #ffc0c0;">
+        <ul>
             <li><strong>裝甲層：</strong> 胸部、肩部與大腿覆蓋輕量化複合合金裝甲，可抵禦常規動能武器。</li>
             <li><strong>生物模擬層：</strong> 關節與非裝甲區採用人造高分子纖維織物（類似厚實動物毛皮），保護精密電路並提供保溫防塵。</li>
             <li><strong>模組化設計：</strong> 標準配置為五指靈巧手掌與反曲式腿部結構（增強跳躍與奔跑）。</li>
         </ul>
 
         <p><strong>[能源與核心]</strong></p>
-        <ul style="list-style-type: square; color: #ffc0c0;">
+        <ul>
             <li>胸腔中央設有微型冷核聚變電池槽，外觀為散發幽光的環形核心。</li>
             <li>背部脊椎處預留神經網絡接口，用於與機械獸軍團進行廣域數據鏈接。</li>
         </ul>
     </div>
 `;
 
-// 模板 B: 開發者日誌 (強調樣式統一)
+// 模板 B: 開發者日誌
+// (內容保持不變，因為之前的 CSS 修改已經讓 template-b-card 自動適應變數了)
 const contentB = `
     <div class="card-container">
-        
         <div class="template-b-card">
             <div class="date-badge">393.12.01</div>
             <h3>日誌 #001</h3>
@@ -150,7 +150,7 @@ const contentB = `
             <p>真正的道不在精密的計算裡，而在這小子的呼嚕聲裡。<strong>天道算盡了一切，卻算不出愛的變數。</strong></p>
         </div>
 
-        <div class="template-b-card" style="border-style: solid; box-shadow: 0 0 15px #f00;">
+        <div class="template-b-card" style="border-style: solid; box-shadow: 0 0 15px var(--main-color);">
             <div class="date-badge" style="background: #fff; color: #000;">403.05.04</div>
             <h3>日誌 #616</h3>
             <p>所有數據都已銷毀。病毒已就緒。</p>
@@ -158,6 +158,5 @@ const contentB = `
             <p>印梟，當你看到這個的時候，不要恨這個世界，也不要恨這具機器。</p>
             <p style="margin-top: 20px; font-style: italic; color: #fff;">對不起。</p>
         </div>
-
     </div>
 `;

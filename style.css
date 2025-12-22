@@ -1,15 +1,35 @@
-/* --- 基礎設定 --- */
+/* --- 基礎設定 (引入 CSS 變數) --- */
+:root {
+  /* 預設狀態：冷靜的青色 (Cyan) */
+  --main-color: #0ff; /* 主要霓虹色 */
+  --text-color: #c0ffff; /* 閱讀文字色 */
+  --bg-panel: rgba(0, 20, 20, 0.65); /* 面板背景 */
+  --shadow-color: rgba(0, 255, 255, 0.15);
+
+  /* 轉場時間：讓顏色變化有漸層感 */
+  --theme-transition: 2s ease;
+}
+
+/* 覺醒狀態：殘酷的紅色 (Red) - 透過 JS 加入此 class */
+body.awakened {
+  --main-color: #f00;
+  --text-color: #ffc0c0;
+  --bg-panel: rgba(20, 0, 0, 0.65);
+  --shadow-color: rgba(255, 0, 0, 0.15);
+}
+
 body {
   margin: 0;
   padding: 0;
   background-color: #000;
   font-family: "Courier New", Courier, monospace;
   overflow: hidden;
-  color: #ffc0c0; /* 淡紅/粉白色，降低眼睛負擔 */
+  color: var(--text-color); /* 使用變數 */
   display: flex;
   justify-content: center;
   align-items: center;
   height: 100vh;
+  transition: color var(--theme-transition); /* 文字顏色漸變 */
 }
 
 /* --- 背景 Canvas --- */
@@ -18,6 +38,8 @@ body {
   top: 0;
   left: 0;
   z-index: 1;
+  /* Canvas 的顏色由 JS 控制，但我們可以加一個濾鏡轉場讓切換更滑順 */
+  transition: filter var(--theme-transition);
 }
 
 /* --- 主要區塊 (UI層) --- */
@@ -26,9 +48,9 @@ body {
   z-index: 10;
   width: 90%;
   max-width: 700px;
-  background: rgba(20, 0, 0, 0.65);
-  border: 1px solid #f00;
-  box-shadow: 0 0 25px rgba(255, 0, 0, 0.15);
+  background: var(--bg-panel); /* 使用變數 */
+  border: 1px solid var(--main-color); /* 使用變數 */
+  box-shadow: 0 0 25px var(--shadow-color); /* 使用變數 */
   padding: 30px;
   border-radius: 8px;
   backdrop-filter: blur(3px);
@@ -38,7 +60,10 @@ body {
 
   transition:
     all 0.3s ease,
-    opacity 1.5s ease;
+    opacity 1.5s ease,
+    background-color var(--theme-transition),
+    /* 背景色漸變 */ border-color var(--theme-transition),
+    /* 邊框色漸變 */ box-shadow var(--theme-transition); /* 陰影漸變 */
 }
 
 @media (max-width: 600px) {
@@ -58,12 +83,15 @@ body {
   font-size: 2rem;
   color: #fff;
   text-shadow:
-    0 0 10px #f00,
-    0 0 20px #f00;
+    0 0 10px var(--main-color),
+    /* 使用變數 */ 0 0 20px var(--main-color); /* 使用變數 */
   letter-spacing: 3px;
   text-transform: uppercase;
-  border-bottom: 2px solid #f00;
+  border-bottom: 2px solid var(--main-color); /* 使用變數 */
   padding-bottom: 10px;
+  transition:
+    text-shadow var(--theme-transition),
+    border-bottom var(--theme-transition);
 }
 
 /* --- 標題變數文字樣式 --- */
@@ -93,12 +121,15 @@ body {
 /* --- 按鈕樣式 --- */
 .cyber-btn {
   background: rgba(0, 0, 0, 0.7);
-  color: #f00;
-  border: 1px solid #f00;
+  color: var(--main-color); /* 使用變數 */
+  border: 1px solid var(--main-color); /* 使用變數 */
   padding: 10px 20px;
   font-size: 1rem;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition:
+    all 0.3s ease,
+    color var(--theme-transition),
+    border-color var(--theme-transition);
   text-transform: uppercase;
   letter-spacing: 1px;
   font-family: inherit;
@@ -107,9 +138,9 @@ body {
 }
 
 .cyber-btn:hover {
-  background: #f00;
+  background: var(--main-color); /* 使用變數 */
   color: #000;
-  box-shadow: 0 0 15px #f00;
+  box-shadow: 0 0 15px var(--main-color); /* 使用變數 */
 }
 
 /* --- 關閉按鈕樣式 --- */
@@ -119,14 +150,16 @@ body {
   right: 15px;
   background: transparent;
   border: 1px solid transparent;
-  color: #f00;
+  color: var(--main-color); /* 使用變數 */
   font-size: 1.8rem;
   line-height: 0.8;
   cursor: pointer;
   z-index: 20;
   opacity: 0;
   pointer-events: none;
-  transition: all 0.3s ease;
+  transition:
+    all 0.3s ease,
+    color var(--theme-transition);
 }
 
 #close-btn.visible {
@@ -149,16 +182,16 @@ body {
   flex-grow: 1;
 }
 
-/* 滾動條樣式 */
 #content-area-wrapper::-webkit-scrollbar {
   width: 6px;
 }
 #content-area-wrapper::-webkit-scrollbar-track {
-  background: rgba(50, 0, 0, 0.3);
+  background: rgba(0, 0, 0, 0.3);
 }
 #content-area-wrapper::-webkit-scrollbar-thumb {
-  background: #f00;
+  background: var(--main-color); /* 使用變數 */
   border-radius: 4px;
+  transition: background var(--theme-transition);
 }
 
 /* --- 內容區塊 --- */
@@ -170,20 +203,74 @@ body {
   opacity: 0;
 }
 
-/* --- 模板 A 樣式 --- */
+/* --- 模板 A 樣式 (樣式與變數綁定) --- */
+.template-a {
+  color: var(--text-color); /* 讓內文顏色跟隨主題變數 */
+}
+
+/* 文件頭部區塊 */
+.template-a .doc-header {
+  border-bottom: 2px solid var(--main-color);
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+  transition: border-color var(--theme-transition);
+}
+
+.template-a .doc-title {
+  margin: 0;
+  color: #fff; /* 標題維持白色 */
+  text-shadow: 0 0 5px var(--shadow-color);
+}
+
+.template-a .doc-subtitle {
+  color: var(--main-color); /* 副標題跟隨主色 (青->紅) */
+  letter-spacing: 1px;
+  display: block;
+  margin-top: 5px;
+  transition: color var(--theme-transition);
+}
+
+/* 章節標題 */
+.template-a .section-header {
+  color: var(--main-color); /* 跟隨主色 */
+  margin-top: 30px;
+  transition: color var(--theme-transition);
+}
+
+/* 內文段落 */
 .template-a p {
   font-size: 1.05rem;
   line-height: 1.6;
   text-align: justify;
   margin-bottom: 1.2em;
+  color: var(--text-color);
   text-shadow: none;
+  transition: color var(--theme-transition);
 }
 
-/* [新增] 模板 A 強調文字樣式 (連動 data.js 的 strong 標籤) */
+/* 強調文字 */
 .template-a strong {
   color: #fff;
   font-weight: bold;
-  text-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+  text-shadow: 0 0 5px var(--main-color); /* 光暈跟隨主色 */
+}
+
+/* 列表樣式 */
+.template-a ul {
+  list-style-type: square;
+  color: var(--text-color); /* 列表文字顏色 */
+  padding-left: 20px;
+  transition: color var(--theme-transition);
+}
+
+.template-a li {
+  margin-bottom: 8px;
+}
+
+/* 讓列表的方塊符號 (marker) 稍微亮一點或跟隨主色 (選用) */
+.template-a ul li::marker {
+  color: var(--main-color);
+  transition: color var(--theme-transition);
 }
 
 /* --- 模板 B 卡片容器 --- */
@@ -196,38 +283,49 @@ body {
 
 /* --- 模板 B 卡片樣式 --- */
 .template-b-card {
-  border: 1px dashed rgba(255, 0, 0, 0.6);
+  border: 1px dashed rgba(255, 255, 255, 0.3); /* 改為中性色，或使用變數 */
   padding: 20px;
   position: relative;
-  background: rgba(40, 0, 0, 0.4);
-  transition: transform 0.2s ease;
+  background: rgba(0, 0, 0, 0.4);
+  transition:
+    transform 0.2s ease,
+    border-color var(--theme-transition);
 }
+
+/* 讓邊框顏色跟隨主題 */
+body.awakened .template-b-card {
+  border-color: rgba(255, 0, 0, 0.6);
+}
+/* 預設青色邊框 */
+body:not(.awakened) .template-b-card {
+  border-color: rgba(0, 255, 255, 0.6);
+}
+
 .template-b-card .date-badge {
   position: absolute;
   top: -10px;
   left: 10px;
-  background: #f00;
+  background: var(--main-color); /* 使用變數 */
   color: #000;
   padding: 2px 8px;
   font-weight: bold;
   font-size: 0.75rem;
+  transition: background var(--theme-transition);
 }
 .template-b-card h3 {
   margin: 5px 0 10px 0;
-  border-bottom: 1px solid rgba(255, 0, 0, 0.3);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
   padding-bottom: 5px;
-  color: #ff5f5f;
+  color: #fff;
 }
 
-/* [新增] 模板 B 統一強調樣式 */
-/* 這是唯一保留的強調風格：亮白字體 + 微弱紅光 */
 .template-b-card strong {
   color: #fff;
   font-weight: bold;
-  text-shadow: 0 0 5px rgba(255, 0, 0, 0.8);
+  text-shadow: 0 0 5px var(--shadow-color); /* 使用變數 */
 }
 
-/* --- 動畫設定 --- */
+/* 動畫設定 (不變) */
 @keyframes slideDownReveal {
   from {
     opacity: 0;
@@ -240,7 +338,6 @@ body {
     max-height: 60vh;
   }
 }
-
 @keyframes slideUpHide {
   from {
     opacity: 1;
@@ -253,7 +350,6 @@ body {
     max-height: 0;
   }
 }
-
 .opening {
   animation: slideDownReveal 0.5s ease forwards;
 }
