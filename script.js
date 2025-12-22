@@ -138,20 +138,38 @@ const WORD_REVEALED = "天道";
 
 function loadContent(contentHtml, type) {
   const isExpanded = contentAreaWrapper.style.display === "block";
-  currentTemplate = type;
+
+  // [關鍵修正 1] 按下按鈕瞬間，先將當前模板設為 null
+  // 這會立即使 scroll 監聽器失效，防止在切換過程中誤觸發
+  currentTemplate = null;
+
   closeBtn.classList.add("visible");
 
   if (!isExpanded) {
+    // 情況 1: 從關閉狀態打開
     contentAreaWrapper.classList.remove("closing");
     contentArea.innerHTML = contentHtml;
     contentAreaWrapper.style.display = "block";
+
+    // 因為是剛打開，scrollTop 必定是 0，可以直接設定狀態
+    currentTemplate = type;
+
     contentAreaWrapper.classList.add("opening");
     setTimeout(() => contentAreaWrapper.classList.remove("opening"), 500);
   } else {
+    // 情況 2: 在兩個分頁間切換 (BUG 發生處)
     contentArea.classList.add("fading-out");
+
     setTimeout(() => {
       contentArea.innerHTML = contentHtml;
+
+      // 先重置捲動位置
       contentAreaWrapper.scrollTop = 0;
+
+      // [關鍵修正 2] 只有在內容換好、且捲動條歸零「之後」
+      // 才將狀態更新為新頁面，這樣就不會讀到舊頁面的捲動位置
+      currentTemplate = type;
+
       contentArea.classList.remove("fading-out");
     }, 200);
   }
