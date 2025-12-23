@@ -456,3 +456,37 @@ body:not(.awakened) .template-b-card {
 .closing {
   animation: slideUpHide 0.5s ease forwards;
 }
+
+/* --- 覺醒時的震動特效 (極速爆發版) --- */
+@keyframes horizontal-shake {
+  0% {
+    transform: translateX(0);
+  }
+  10% {
+    transform: translateX(-30px);
+  } /* 瞬間左甩 30px */
+  30% {
+    transform: translateX(30px);
+  } /* 瞬間右甩 30px */
+  50% {
+    transform: translateX(-20px);
+  } /* 回彈 */
+  70% {
+    transform: translateX(20px);
+  }
+  85% {
+    transform: translateX(-10px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.shaking {
+  /* 0.2秒完成，這會非常快，像是一次重擊 */
+  animation: horizontal-shake 0.2s ease-out both;
+
+  /* 為了不讓 30px 的位移露出太多背景黑邊，
+     我們可以視情況加上 will-change 優化效能 */
+  will-change: transform;
+}
