@@ -10,12 +10,16 @@
   --theme-transition: 2s ease;
 }
 
-/* 覺醒狀態：紅色 */
+/* --- 覺醒狀態：紅色 (瞬間切換版) --- */
 body.awakened {
   --main-color: #f00;
   --text-color: #ffc0c0;
   --bg-panel: rgba(20, 0, 0, 0.65);
   --shadow-color: rgba(255, 0, 0, 0.15);
+
+  /* [關鍵修改] 將轉場時間改為極短，達成「瞬間變色」效果 */
+  /* 原本是 2s，現在設為 0.05s，讓顏色直接 Snap 過去 */
+  --theme-transition: 0.05s;
 }
 
 body {
@@ -107,6 +111,16 @@ body {
 #magic-word.changing {
   opacity: 0;
   text-shadow: 0 0 30px #fff;
+}
+
+/* --- 覺醒時強制移除標題動畫 --- */
+/* 當覺醒發生時，強制取消標題的所有漸變，讓它瞬間變成紅色/中文 */
+body.awakened #magic-word {
+  transition: none !important;
+  opacity: 1 !important;
+  text-shadow:
+    0 0 10px var(--main-color),
+    0 0 20px var(--main-color);
 }
 
 /* --- 導航按鈕組 --- */
@@ -457,24 +471,18 @@ body:not(.awakened) .template-b-card {
   animation: slideUpHide 0.5s ease forwards;
 }
 
-/* --- 覺醒時的震動特效 (極速爆發版) --- */
+/* --- 覺醒時的故障震動特效 (無模糊版) --- */
 @keyframes horizontal-shake {
   0% {
     transform: translateX(0);
   }
-  10% {
+  25% {
     transform: translateX(-30px);
-  } /* 瞬間左甩 30px */
-  30% {
-    transform: translateX(30px);
-  } /* 瞬間右甩 30px */
-  50% {
-    transform: translateX(-20px);
-  } /* 回彈 */
-  70% {
-    transform: translateX(20px);
   }
-  85% {
+  50% {
+    transform: translateX(30px);
+  }
+  75% {
     transform: translateX(-10px);
   }
   100% {
@@ -483,10 +491,69 @@ body:not(.awakened) .template-b-card {
 }
 
 .shaking {
-  /* 0.2秒完成，這會非常快，像是一次重擊 */
-  animation: horizontal-shake 0.2s ease-out both;
+  /* 0.2秒極速震動 */
+  animation: horizontal-shake 0.2s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
 
-  /* 為了不讓 30px 的位移露出太多背景黑邊，
-     我們可以視情況加上 will-change 優化效能 */
-  will-change: transform;
+  position: relative;
+  overflow: hidden;
+}
+
+.shaking::before,
+.shaking::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  pointer-events: none;
+  mix-blend-mode: hard-light;
+  opacity: 0.8;
+}
+
+/* 紅色錯位層 */
+.shaking::before {
+  background: rgba(255, 0, 0, 0.6);
+  /* 使用 clip-path 切割出隨機的水平條狀區塊 */
+  clip-path: polygon(
+    0 10%,
+    100% 10%,
+    100% 15%,
+    0 15%,
+    0 30%,
+    100% 30%,
+    100% 45%,
+    0 45%,
+    0 60%,
+    100% 60%,
+    100% 65%,
+    0 65%,
+    0 80%,
+    100% 80%,
+    100% 95%,
+    0 95%
+  );
+  transform: translateX(-10px) scale(1.05); /* 向左錯位並放大 */
+}
+
+/* 青色錯位層 */
+.shaking::after {
+  background: rgba(0, 255, 255, 0.6);
+  /* 切割出不同的區塊，與紅色交錯 */
+  clip-path: polygon(
+    0 5%,
+    100% 5%,
+    100% 20%,
+    0 20%,
+    0 40%,
+    100% 40%,
+    100% 50%,
+    0 50%,
+    0 70%,
+    100% 70%,
+    100% 75%,
+    0 75%
+  );
+  transform: translateX(10px) scale(1.1); /* 向右錯位並放大 */
 }

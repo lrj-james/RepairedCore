@@ -189,30 +189,28 @@ contentAreaWrapper.addEventListener("scroll", () => {
 });
 
 function revealTitle() {
-  if (isTitleRevealed) return; // 防止重複觸發
+  if (isTitleRevealed) return;
 
   isTitleRevealed = true;
-  isAwakened = true; // 觸發覺醒狀態
+  isAwakened = true;
 
-  // --- [新增] 觸發震動特效 ---
+  // 1. [關鍵] 瞬間切換標題，不使用任何計時器
+  // 直接將文字換掉，就像系統故障一樣
+  magicSpan.innerText = WORD_REVEALED;
+  // 確保沒有任何會觸發淡出的 class
+  magicSpan.classList.remove("changing");
+
+  // 2. 觸發震動特效
   document.body.classList.add("shaking");
-  // 設定計時器，在動畫結束後(0.8秒)移除 class，以免影響後續操作
+  // 0.2秒後移除震動 (維持故障的短暫性)
   setTimeout(() => {
     document.body.classList.remove("shaking");
   }, 200);
-  // -------------------------
 
-  // 1. 切換標題文字
-  magicSpan.classList.add("changing");
-  setTimeout(() => {
-    magicSpan.innerText = WORD_REVEALED;
-    magicSpan.classList.remove("changing");
-  }, 500);
-
-  // 2. 切換 CSS 主題 (漸變為紅色)
+  // 3. 切換覺醒狀態 (顏色瞬間變紅)
   document.body.classList.add("awakened");
 
-  // 3. (選用) 想要讓震動時背景代碼雨也瞬間重置，增加混亂感，可取消下面註解
+  // (選用) 讓背景代碼雨也瞬間重置，增加混亂感
   // initDrops();
 }
 
