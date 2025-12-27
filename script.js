@@ -175,15 +175,27 @@ function loadContent(contentHtml, type) {
   }
 }
 
+// [修改] 監聽器邏輯：改為偵測「倒數第二張卡片」
 contentAreaWrapper.addEventListener("scroll", () => {
-  // 只有在還沒揭露過標題時才檢查
   if (currentTemplate === "B" && !isTitleRevealed) {
-    const scrollPosition =
-      contentAreaWrapper.scrollTop + contentAreaWrapper.clientHeight;
-    const bottomThreshold = contentAreaWrapper.scrollHeight - 10;
+    // 1. 抓取所有日誌卡片
+    const cards = contentArea.querySelectorAll(".template-b-card");
 
-    if (scrollPosition >= bottomThreshold) {
-      revealTitle();
+    // 2. 確保至少有一張卡片
+    if (cards.length > 0) {
+      // [關鍵修改] 鎖定最後一張 (index = length - 1)
+      const targetCard = cards[cards.length - 1];
+
+      // 3. 計算位置
+      const cardRect = targetCard.getBoundingClientRect();
+      const wrapperRect = contentAreaWrapper.getBoundingClientRect();
+
+      // 4. 觸發條件：當倒數第二張卡片的頂部 (Top) 進入視窗範圍內
+      // wrapperRect.bottom 是視窗底部的 Y 座標
+      // 我們給予 50px 的緩衝，意即卡片進入視窗底部 50px 後觸發
+      if (cardRect.top < wrapperRect.bottom - 50) {
+        revealTitle();
+      }
     }
   }
 });
@@ -222,9 +234,6 @@ closeBtn.addEventListener("click", () => {
     contentAreaWrapper.classList.remove("closing");
     contentArea.innerHTML = "";
     currentTemplate = null;
-
-    // 注意：這裡我們 **不移除** awakened class 和 isAwakened 狀態
-    // 世界一旦改變，就回不去了。
   }, 500);
 });
 
