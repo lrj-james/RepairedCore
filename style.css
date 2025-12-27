@@ -439,6 +439,50 @@ body:not(.awakened) .template-b-card {
   text-shadow: 0 0 5px var(--shadow-color); /* 使用變數 */
 }
 
+.cjk-punct {
+  font-family: "Microsoft JhengHei", "Microsoft YaHei", "PingFang TC",
+    "Heiti TC", sans-serif;
+  font-weight: normal; /* 確保符號線條粗細適中 */
+  margin: 0 1px; /* 微調間距，讓符號不會貼太緊 */
+}
+
+/* --- 未完成/損毀日誌樣式 --- */
+.template-b-card.incomplete-log {
+  border: 1px dashed rgba(255, 50, 50, 0.4); /* 紅色虛線邊框 */
+  background: rgba(20, 0, 0, 0.3);
+  position: relative;
+}
+
+/* 在卡片右上角加上標記 */
+.template-b-card.incomplete-log::after {
+  content: "DATA CORRUPTED";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 0.6rem;
+  color: #ff5f5f;
+  border: 1px solid #ff5f5f;
+  padding: 2px 4px;
+  letter-spacing: 1px;
+  opacity: 0.8;
+}
+
+/* 讓內部文字看起來像碎片 */
+.template-b-card.incomplete-log p {
+  color: rgba(255, 255, 255, 0.5);
+  font-family: "Courier New", monospace;
+}
+
+/* 資料碎片區塊的特殊樣式 */
+.data-fragment {
+  border-left: 2px solid #555;
+  padding-left: 10px;
+  margin-top: 10px;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: #888;
+}
+
 /* 動畫設定 (不變) */
 @keyframes slideDownReveal {
   from {
