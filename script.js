@@ -184,7 +184,7 @@ contentAreaWrapper.addEventListener("scroll", () => {
     // 2. 確保至少有一張卡片
     if (cards.length > 0) {
       // [關鍵修改] 鎖定最後一張 (index = length - 1)
-      const targetCard = cards[cards.length - 1];
+      const targetCard = cards[cards.length - 5];
 
       // 3. 計算位置
       const cardRect = targetCard.getBoundingClientRect();
