@@ -538,3 +538,24 @@ body.awakened #magic-word {
   );
   transform: translateX(10px) scale(1.1);
 }
+
+/* --- 歸檔訊息區塊 --- */
+.archive-footer {
+  margin-top: 40px;
+  margin-bottom: 20px;
+  text-align: center;
+  border-top: 1px dashed rgba(255, 255, 255, 0.2);
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+  padding: 15px 0;
+  color: var(--main-color);
+  font-family: "Courier New", monospace;
+  font-size: 0.9rem;
+  letter-spacing: 3px;
+  opacity: 0.7;
+  transition: all var(--theme-transition);
+}
+
+/* 覺醒狀態下，讓這個區塊的邊框也變色 */
+body.awakened .archive-footer {
+  border-color: rgba(255, 0, 0, 0.3);
+}

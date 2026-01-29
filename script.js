@@ -175,31 +175,38 @@ function loadContent(contentHtml, type) {
   }
 }
 
-// [修改] 監聽器邏輯：改為偵測「倒數第二張卡片」
+// [修改] 監聽器邏輯：當關鍵字「毀滅」出現在頁面下方三分之一處時觸發
 contentAreaWrapper.addEventListener("scroll", () => {
   if (currentTemplate === "B" && !isTitleRevealed) {
-    // 1. 抓取所有日誌卡片
-    const cards = contentArea.querySelectorAll(".template-b-card");
+    // 1. 尋找包含關鍵字「毀滅」的段落元素
+    const allParagraphs = contentArea.querySelectorAll("p");
+    let targetElement = null;
 
-    // 2. 確保至少有一張卡片
-    if (cards.length > 0) {
-      // [關鍵修改] 鎖定最後一張 (index = length - 1)
-      const targetCard = cards[cards.length - 5];
+    for (const p of allParagraphs) {
+      if (p.textContent.includes("毀滅")) {
+        targetElement = p;
+        break;
+      }
+    }
 
-      // 3. 計算位置
-      const cardRect = targetCard.getBoundingClientRect();
-      const wrapperRect = contentAreaWrapper.getBoundingClientRect();
+    // 2. 如果找到了該元素，計算位置並判斷
+    if (targetElement) {
+      const rect = targetElement.getBoundingClientRect();
 
-      // 4. 觸發條件：當倒數第二張卡片的頂部 (Top) 進入視窗範圍內
-      // wrapperRect.bottom 是視窗底部的 Y 座標
-      // 我們給予 50px 的緩衝，意即卡片進入視窗底部 50px 後觸發
-      if (cardRect.top < wrapperRect.bottom - 50) {
+      // [關鍵修改] 設定觸發線為視窗高度的 3/4 處
+      // 例如：螢幕高 900px，觸發線就在 600px 處。
+      // 當文字頂部 (rect.top) 向上滾動超過這條線時，就會觸發。
+      const triggerLine = window.innerHeight * (3 / 4);
+
+      // 觸發條件：
+      // rect.top <= triggerLine: 文字已經滾動到觸發線上方
+      // rect.bottom > 0: 文字還沒完全滾出視窗頂部
+      if (rect.top <= triggerLine && rect.bottom > 0) {
         revealTitle();
       }
     }
   }
 });
-
 function revealTitle() {
   if (isTitleRevealed) return;
 

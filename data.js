@@ -170,5 +170,9 @@ const contentB = `
             <p>但我的時間似乎已經到了。</p>
             <p>對不起。</p>
         </div>
+
+        <div class="archive-footer">
+            [ SYSTEM : 記錄已歸檔完畢 ]
+        </div>
     </div>
 `;
