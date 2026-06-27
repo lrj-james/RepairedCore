@@ -41,12 +41,16 @@ let columns = 0;
 let drops = [];
 let textIndices = [];
 
+/**
+ * 初始化每一欄雨滴的起始位置與取字索引。
+ * 依當前 isAwakened 狀態選擇字串來源 (希臘文 / 中文)，
+ * 起始 y 設為負值讓雨滴從畫面上方陸續落下。
+ */
 function initDrops() {
   columns = Math.floor(canvas.width / fontSize);
   drops = [];
   textIndices = [];
 
-  // 決定使用哪個字串來源
   const sourceText = isAwakened ? chineseChars : greekChars;
 
   for (let i = 0; i < columns; i++) {
@@ -57,26 +61,28 @@ function initDrops() {
 initDrops();
 window.addEventListener("resize", initDrops);
 
+/**
+ * 繪製一格雜訊雨 (依 isAwakened 在一般/覺醒兩種模式間切換)：
+ * - 拖尾殘影：一般模式用極淡黑青，覺醒模式用極淡黑紅
+ * - 文字顏色：一般為青 (#0FF)、覺醒為紅 (#F00)，並有偶發白色閃爍
+ * - 字向：一般模式的希臘文旋轉 90°，覺醒模式的中文維持正向
+ * - 雨滴落到底部後依機率重置回頂端，並隨機跳到字串的不同位置
+ */
 function draw() {
-  // 拖尾效果：根據狀態改變底色殘影
-  // 青色模式用極淡黑青，紅色模式用極淡黑紅
   if (isAwakened) {
-    ctx.fillStyle = "rgba(0, 0, 0, 0.05)"; // 紅色模式下的拖尾
+    ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
   } else {
-    ctx.fillStyle = "rgba(0, 10, 10, 0.1)"; // 青色模式下稍微深一點的拖尾
+    ctx.fillStyle = "rgba(0, 10, 10, 0.1)";
   }
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // 設定字體與顏色
-  const currentColor = isAwakened ? "#F00" : "#0FF"; // 紅 vs 青
+  const currentColor = isAwakened ? "#F00" : "#0FF";
   ctx.fillStyle = currentColor;
   ctx.font = fontSize + "px monospace";
 
-  // 決定當前要畫的字串庫
   const sourceText = isAwakened ? chineseChars : greekChars;
 
   for (let i = 0; i < columns; i++) {
-    // 取字邏輯 (維持閱讀性)
     const charIndex = textIndices[i] % sourceText.length;
     const text = sourceText.charAt(charIndex);
 
@@ -86,17 +92,12 @@ function draw() {
     ctx.save();
 
     if (isAwakened) {
-      // [覺醒模式]: 中文，不需要旋轉，直接畫
-      // 微調 X 位置讓中文置中一點 (因為中文字較寬)
       ctx.translate(x, y);
-      // 中文不需要旋轉 (rotate(0))
     } else {
-      // [一般模式]: 希臘文，維持旋轉 90 度
       ctx.translate(x, y);
       ctx.rotate(Math.PI / 2);
     }
 
-    // 閃爍邏輯
     if (Math.random() > 0.98) {
       ctx.fillStyle = "#fff";
     } else {
@@ -106,14 +107,11 @@ function draw() {
     ctx.fillText(text, 0, 0);
     ctx.restore();
 
-    // 更新位置
     drops[i] += fontSize;
     textIndices[i]++;
 
-    // 循環邏輯
     if (drops[i] > canvas.height && Math.random() > 0.975) {
       drops[i] = 0;
-      // 重置時隨機跳轉到句子的不同位置
       textIndices[i] = Math.floor(Math.random() * sourceText.length);
     }
   }
@@ -136,38 +134,38 @@ let currentTemplate = null;
 let isTitleRevealed = false; // 用來控制標題文字是否改變
 const WORD_REVEALED = "天道";
 
+/**
+ * 載入並顯示指定模板內容 (A: 計畫摘要 / B: 開發日誌)。
+ *
+ * 為避免切換過程中 scroll 監聽器讀到舊頁面的捲動位置而誤觸發覺醒，
+ * 進入時先把 currentTemplate 設為 null 使監聽失效，待內容就緒後再設回：
+ * - 情況 1 (從關閉狀態打開)：scrollTop 必為 0，可立即設定狀態並播放展開動畫。
+ * - 情況 2 (在兩個分頁間切換)：先淡出，待換好內容且 scrollTop 歸零後才更新狀態。
+ */
 function loadContent(contentHtml, type) {
   const isExpanded = contentAreaWrapper.style.display === "block";
 
-  // [關鍵修正 1] 按下按鈕瞬間，先將當前模板設為 null
-  // 這會立即使 scroll 監聽器失效，防止在切換過程中誤觸發
   currentTemplate = null;
 
   closeBtn.classList.add("visible");
 
   if (!isExpanded) {
-    // 情況 1: 從關閉狀態打開
     contentAreaWrapper.classList.remove("closing");
     contentArea.innerHTML = contentHtml;
     contentAreaWrapper.style.display = "block";
 
-    // 因為是剛打開，scrollTop 必定是 0，可以直接設定狀態
     currentTemplate = type;
 
     contentAreaWrapper.classList.add("opening");
     setTimeout(() => contentAreaWrapper.classList.remove("opening"), 500);
   } else {
-    // 情況 2: 在兩個分頁間切換 (BUG 發生處)
     contentArea.classList.add("fading-out");
 
     setTimeout(() => {
       contentArea.innerHTML = contentHtml;
 
-      // 先重置捲動位置
       contentAreaWrapper.scrollTop = 0;
 
-      // [關鍵修正 2] 只有在內容換好、且捲動條歸零「之後」
-      // 才將狀態更新為新頁面，這樣就不會讀到舊頁面的捲動位置
       currentTemplate = type;
 
       contentArea.classList.remove("fading-out");
@@ -175,10 +173,13 @@ function loadContent(contentHtml, type) {
   }
 }
 
-// [修改] 監聽器邏輯：當關鍵字「毀滅」出現在頁面下方三分之一處時觸發
+/**
+ * 捲動監聽：僅在開發日誌 (模板 B) 且尚未揭露標題時作用。
+ * 找出含關鍵字「毀滅」的段落，當它捲動到視窗高度 3/4 的觸發線以上、
+ * 且尚未完全離開視窗頂端 (rect.bottom > 0) 時，觸發 revealTitle() 揭露真相。
+ */
 contentAreaWrapper.addEventListener("scroll", () => {
   if (currentTemplate === "B" && !isTitleRevealed) {
-    // 1. 尋找包含關鍵字「毀滅」的段落元素
     const allParagraphs = contentArea.querySelectorAll("p");
     let targetElement = null;
 
@@ -189,48 +190,37 @@ contentAreaWrapper.addEventListener("scroll", () => {
       }
     }
 
-    // 2. 如果找到了該元素，計算位置並判斷
     if (targetElement) {
       const rect = targetElement.getBoundingClientRect();
-
-      // [關鍵修改] 設定觸發線為視窗高度的 3/4 處
-      // 例如：螢幕高 900px，觸發線就在 600px 處。
-      // 當文字頂部 (rect.top) 向上滾動超過這條線時，就會觸發。
       const triggerLine = window.innerHeight * (3 / 4);
 
-      // 觸發條件：
-      // rect.top <= triggerLine: 文字已經滾動到觸發線上方
-      // rect.bottom > 0: 文字還沒完全滾出視窗頂部
       if (rect.top <= triggerLine && rect.bottom > 0) {
         revealTitle();
       }
     }
   }
 });
+
+/**
+ * 揭露真相：將標題瞬間替換為 WORD_REVEALED 並切入覺醒狀態。
+ * 為營造系統故障感，標題不走任何過場動畫直接替換；同時觸發 0.2 秒的
+ * 震動特效，並加上 awakened class 讓配色瞬間轉紅。只會執行一次。
+ */
 function revealTitle() {
   if (isTitleRevealed) return;
 
   isTitleRevealed = true;
   isAwakened = true;
 
-  // 1. [關鍵] 瞬間切換標題，不使用任何計時器
-  // 直接將文字換掉，就像系統故障一樣
   magicSpan.innerText = WORD_REVEALED;
-  // 確保沒有任何會觸發淡出的 class
   magicSpan.classList.remove("changing");
 
-  // 2. 觸發震動特效
   document.body.classList.add("shaking");
-  // 0.2秒後移除震動 (維持故障的短暫性)
   setTimeout(() => {
     document.body.classList.remove("shaking");
   }, 200);
 
-  // 3. 切換覺醒狀態 (顏色瞬間變紅)
   document.body.classList.add("awakened");
-
-  // (選用) 讓背景代碼雨也瞬間重置，增加混亂感
-  // initDrops();
 }
 
 closeBtn.addEventListener("click", () => {
